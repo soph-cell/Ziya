@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Universe Study System — a calm, space-themed focus timer and course hub. Each course is a glowing planet orbiting your central flame." />
+  <meta name="theme-color" content="#05050d" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Universe Study System" />
+  <meta property="og:description" content="A calm, space-themed focus timer and course hub." />
+  <meta property="og:type" content="website" />
+  <title>Universe Study System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <canvas id="universe-canvas" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">Universe Study System</div>
+    <nav class="nav" aria-label="Primary">
+      <button class="nav-btn active" data-screen="home-screen" aria-current="page">Home</button>
+      <button class="nav-btn" data-screen="course-screen">Course World</button>
+      <button class="nav-btn" data-screen="focus-screen">Focus Mode</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="home-screen" class="screen active" aria-labelledby="home-heading">
+      <div class="panel intro-panel">
+        <h1 id="home-heading">The Universe</h1>
+        <p>Each course is a glowing planet orbiting your central flame. More study time = more glow.</p>
+      </div>
+      <div class="panel orbit-panel" aria-hidden="true">
+        <div id="orbit-field">
+          <div class="sun-core" id="sun-core"></div>
+        </div>
+      </div>
+      <div class="panel status-panel" aria-live="polite">
+        <h2>Universe Stats</h2>
+        <p><span id="total-focus">0</span> min focused this week</p>
+        <p><span id="ember-count">0</span> glowing embers left behind</p>
+        <p>Tip: click any planet to enter that course world.</p>
+      </div>
+    </section>
+
+    <section id="course-screen" class="screen" aria-labelledby="course-title" hidden>
+      <div class="panel course-header">
+        <h1 id="course-title">Course World</h1>
+        <p id="course-vibe">Select a planet from Home to load this world.</p>
+      </div>
+      <div class="panel course-tools">
+        <h2>Upload Hub</h2>
+        <form id="note-form" novalidate>
+          <div class="field">
+            <label for="note-input">Quick note</label>
+            <input id="note-input" name="note" type="text" placeholder="Write a note and press Add" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="link-input">Resource link</label>
+            <input id="link-input" name="link" type="url" placeholder="https://example.com" autocomplete="off" />
+          </div>
+          <button id="add-note-btn" class="btn" type="submit">Add to Course World</button>
+        </form>
+      </div>
+      <div class="panel course-content">
+        <h2>Assignments + Links</h2>
+        <ul id="course-items" aria-live="polite"></ul>
+      </div>
+      <div class="panel mini-timer">
+        <h2>Corner Pomodoro</h2>
+        <p id="mini-timer-display" aria-live="off">25:00</p>
+        <button id="mini-start-btn" class="btn" type="button">Start 25 min</button>
+      </div>
+    </section>
+
+    <section id="focus-screen" class="screen" aria-labelledby="focus-heading" hidden>
+      <div class="panel focus-panel">
+        <h1 id="focus-heading">Deep Focus</h1>
+        <p id="focus-course-name">Pick a course to ignite focus mode.</p>
+        <div id="flame-orb" aria-hidden="true"></div>
+        <p id="focus-timer" aria-live="off">25:00</p>
+        <div class="focus-actions">
+          <button id="focus-start" class="btn" type="button">Start</button>
+          <button id="focus-pause" class="btn" type="button" disabled>Pause</button>
+          <button id="focus-reset" class="btn ghost" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="panel hardware-note">
+        <h2>Hardware Glow Add-On</h2>
+        <p>Connect one LED or RGB LED to your Arduino and let this page represent the same state visually.</p>
+        <p>Example mapping: focus running = LED on, focus complete = LED pulse.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="credit">Sophia Chen · Universe Edition</div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    Focus session complete. A glowing ember was added to your universe.
+  </div>
+
+  <script src="mySketch.js"></script>
+</body>
+</html>
